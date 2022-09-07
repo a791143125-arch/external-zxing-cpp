@@ -56,7 +56,7 @@ class BitMatrix
 
 	const data_t& get(int i) const {
 #if 1
-		return _bits.at(i);
+		return _bits.at(static_cast<std::size_t>(i));
 #else
 		return _bits[i];
 #endif
@@ -69,7 +69,7 @@ public:
 #ifdef ZX_FAST_BIT_STORAGE
 	static bool isSet(data_t v) { return v != 0; } // see SET_V above
 
-	BitMatrix(int width, int height) : _width(width), _height(height), _rowSize(width), _bits(width * height, UNSET_V) {}
+	BitMatrix(int width, int height) : _width(width), _height(height), _rowSize(width), _bits(static_cast<size_t>(width * height), UNSET_V) {}
 #else
 	BitMatrix(int width, int height)
 		: _width(width), _height(height), _rowSize((width + 31) / 32), _bits(((width + 31) / 32) * _height, 0)
@@ -187,7 +187,7 @@ public:
 	void flipAll()
 	{
 		for (auto& i : _bits) {
-			i = ~i;
+			i = (unsigned char)~i;
 		}
 	}
 
@@ -316,7 +316,7 @@ BitMatrix ToBitMatrix(const Matrix<T>& in, T trueValue = {true})
 }
 
 template<typename T>
-Matrix<T> ToMatrix(const BitMatrix& in, T black = 0, T white = ~0)
+Matrix<T> ToMatrix(const BitMatrix& in, T black = static_cast<T>(0), T white = static_cast<T>(~0))
 {
 	Matrix<T> res(in.width(), in.height());
 	for (int y = 0; y < in.height(); ++y)

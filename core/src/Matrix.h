@@ -33,7 +33,7 @@ private:
 
 public:
 	Matrix() = default;
-	Matrix(int width, int height, value_t val = {}) : _width(width), _height(height), _data(_width * _height, val) { }
+	Matrix(int width, int height, value_t val = {}) : _width(width), _height(height), _data(static_cast<size_t>(_width * _height), val) { }
 
 	Matrix(Matrix&&) = default;
 	Matrix& operator=(Matrix&&) = default;
@@ -57,7 +57,7 @@ public:
 	value_t& operator()(int x, int y)
 	{
 		assert(x >= 0 && x < _width && y >= 0 && y < _height);
-		return _data[y * _width + x];
+		return _data[static_cast<size_t>(y * _width + x)];
 	}
 
 	const T& operator()(int x, int y) const

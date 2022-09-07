@@ -6,7 +6,13 @@
 #pragma once
 
 #include <algorithm>
+#ifdef _WIN32
+namespace std {// Resolve STL functions not in std:: https://docs.microsoft.com/en-us/troubleshoot/developer/visualstudio/cpp/libraries/c2653-c2039-error-reference-function
+#endif
 #include <cstring>
+#ifdef _WIN32
+}
+#endif
 #include <initializer_list>
 #include <iterator>
 #include <numeric>

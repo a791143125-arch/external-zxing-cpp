@@ -10,6 +10,7 @@
 #include <array>
 #include <vector>
 #include <stdexcept>
+#include <cmath>// for abs(float)
 
 namespace ZXing {
 namespace Pdf417 {

@@ -35,6 +35,11 @@ public:
 	{
 		return std::string_view(reinterpret_cast<const char*>(data()), size()).substr(pos, len);
 	}
+#else
+	std::string asString(size_t pos = 0, size_t len = std::string::npos) const
+	{
+		return std::string(reinterpret_cast<const char*>(data()), size()).substr(pos, len);
+	}
 #endif
 };
 

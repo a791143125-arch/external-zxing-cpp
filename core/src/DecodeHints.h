@@ -48,8 +48,9 @@ class DecodeHints
 	bool _validateITFCheckSum      : 1;
 	bool _returnCodabarStartEnd    : 1;
 	bool _returnErrors             : 1;
-	EanAddOnSymbol _eanAddOnSymbol : 2;
-	Binarizer _binarizer           : 2;
+	
+	EanAddOnSymbol _eanAddOnSymbol = EanAddOnSymbol::Ignore;
+	Binarizer _binarizer = Binarizer::LocalAverage;
 
 	uint8_t _minLineCount        = 2;
 	uint8_t _maxNumberOfSymbols  = 0xff;
