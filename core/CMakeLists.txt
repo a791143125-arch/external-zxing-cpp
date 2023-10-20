@@ -493,11 +493,6 @@ set_target_properties(ZXing PROPERTIES PUBLIC_HEADER "${PUBLIC_HEADERS}")
 
 include (GNUInstallDirs)
 if(APPLE)
-	if(IOS)
-		set(MIN_OS ${LINPHONE_IOS_DEPLOYMENT_TARGET})
-	else()
-		set(MIN_OS ${CMAKE_OSX_DEPLOYMENT_TARGET})
-	endif()
 	set_target_properties(ZXing PROPERTIES
 		FRAMEWORK TRUE
 		MACOSX_FRAMEWORK_IDENTIFIER org.linphone.zxing-cpp
