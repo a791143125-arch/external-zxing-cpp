@@ -492,7 +492,7 @@ endif()
 set_target_properties(ZXing PROPERTIES PUBLIC_HEADER "${PUBLIC_HEADERS}")
 
 include (GNUInstallDirs)
-if(APPLE)
+if(APPLE AND BUILD_SHARED_LIBS)
 	set_target_properties(ZXing PROPERTIES
 		FRAMEWORK TRUE
 		MACOSX_FRAMEWORK_IDENTIFIER org.linphone.zxing-cpp
